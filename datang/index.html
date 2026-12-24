@@ -35,10 +35,10 @@ ul{margin:0;padding-left:20px;display:grid;gap:6px;line-height:1.4}small{font-si
   <path d="M0 402c90-24 180 6 300-6s230-18 340 6v10q0 18-18 18H18Q0 430 0 412z" fill="#fff"/></svg></div>
 <section class="box"><h2>KKN's Christmas Dindin</h2><dl><div><dt>Kapan</dt><dd class="k">Sabtu, 26 Des jam 18:00 WIB</dd></div><div><dt id="wl"></dt><dd class="k" id="wv"></dd></div><div><dt>Acaranya</dt><dd>Makan bareng, terus nonton yang tukar makanan nebak siapa Santa-nya.</dd></div><div><dt>Makanannya</dt><dd id="fd"></dd></div></dl>
 <a class="go" id="join" target="_blank" rel="noopener"></a><button type="button" class="alt" id="cj"></button></section>
-<section class="box"><h2>Bisa ikut?</h2><p>Kabarin Mike lewat WhatsApp ya.</p><a class="go" id="yes" target="_blank" rel="noopener">Ikut dong!</a><a class="go alt" id="no" target="_blank" rel="noopener">Maaf, belum bisa</a></section>
+<section class="box" id="rsvp"><h2>Bisa ikut?</h2><p>Kabarin Mike lewat WhatsApp ya.</p><a class="go" id="yes" target="_blank" rel="noopener">Ikut dong!</a><a class="go alt" id="no" target="_blank" rel="noopener">Maaf, belum bisa</a></section>
 </div></main>
 <script>{
-const DATA={"salt":"mN7E07EZf8hzHHw4nlxwkw==","cards":[["Ze4EYqyB7PQ8ty9U","4PgdaSeMe3jnHee/TFSBqgtnQocB0ce2es2pldL3Ihw3lfoJ9EcUv53gZzu8Jfw7BomsUV4tB9R3swDsigbsGfGe0oGgN10YiaEjv8GcmTbOO7tUa9guPzDz5dn97eHYDxOuDfYkqBVGTwh1ts9bBp4wp8FRXtu9kr7uhLIi7k21wp6ARYN/dEEOXXOFW7q5GK1evjjpilKpV9apAGvm8Ili/vbPx98XJtz/QP+ydn+6a4TekB85rs/rP9K4KB/40x64s14/FyFJ4HpgCkrJUiO01gRiN+Hfg1P0lqySZ7Yq9UgsGNsVKPF/0AoEM9mPFXbmwLrhC1CuWqQlngp1oewYPkoNiw+EoTAjaRRUOGbAUUFaF4xT1Lx1lgLNQ9xnnb0KsY2Ko58/pfEDH1pjjAqZLVwgI3tOlremYTB0yHLsvW30Uh+cx4fg2EzBRZ5QWAPvQsouMBHWuIcoJHbSHEFsjKqp9YcPCZMoDNBKguffBGnHdhiyy9244PH5AJQX6a1SQIWd9jFTWQKG3Kryco1LuiwqJ+JmRToqI5WJWL6tmHqj/86XGRs="]]};
+const DATA={"salt":"QRYWBTXuEVumY03gfy0h6g==","cards":[["waZGTMxAuQ+/jcJh","SoWfkSC7xvsXLUiinky1TzerICsXHZu3sraXkkPx+XV4QmufKzn3f3873/DEg6S5hwWk26NzZTo/QMfx5woJccZBUGzO4y81H4V493rDq8KnLYRFl9E9AKXugxqljaSQdsStVbne96E6+Jqah4uME3YXq3te+Tbe2elJAPWDz5r9g8uQWFUqaHIBqM5yUMW7f1yMm5aCqTLbiZbNBoh8jSyyKvAeK5jZ+izdJGQroHmycfXqRooHirW3vcCTdqWnqdW/CO3ZlVDzaBABajbnm80GVDNOQlB6XetDBO91fog+Azk5XI55q6JYWWyQhdlW84EPLj7Jk4nMPMQq+LsYrPrdotEk91SpLK/Ufy1UrGQp/Mfoq7QWqpmrhgI5s9sSwCRV4LHf7jn3tNLKftT+DY7mU0zZM8vxuq0YVdnSYfn2s+AA2ZnEusPxHY0kIloYJ37M9Kr8PTe/f7aDH+cELcFaVhMjqQYuWf2Fj/zvCyqnuVqJJW8YJXAe2u9V7i+elotSDwPOWxoGRDk9b6DjypWvjRrytXLxb24WQUiaN3RUu4OLvXL5Ibc="]]};
 const $=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function open_(raw){const code=raw.trim().toLowerCase().replace(/^.*#/,'').split('-').pop();if(!code)return null;
  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
@@ -47,7 +47,8 @@ async function open_(raw){const code=raw.trim().toLowerCase().replace(/^.*#/,'')
  return null}
 function show(o){$('lock').hidden=true;$('card').hidden=false;
  const who=(new URLSearchParams(location.search).get('untuk')||'').trim().slice(0,30);
- $('hi').textContent=who?`Hai ${who},`:'Halo!';$('to').textContent=who?'kamu diundang!':'Kamu diundang!';
+ $('hi').textContent=who?`Hai ${who},`:'Halo!';$('to').textContent=who?'sampai ketemu!':'Kamu diundang!';$('rsvp').hidden=!!who; // yang disebut namanya sudah konfirmasi
+
  $('wl').textContent=o.on?'Di mana':'Lewat mana';$('wv').textContent=o.on?o.p:'Microsoft Teams';
  $('fd').textContent=o.on?'Kamu nggak ikut tukar makanan, jadi bawa makan sendiri ya.':'Kamu nggak ikut tukar makanan, jadi siapin makananmu sendiri ya.';
  const C=o.on?'Salin alamat':'Salin link Teams';$('join').textContent=o.on?'Buka di Google Maps':'Gabung di Teams';$('join').href=o.j;$('cj').textContent=C;
